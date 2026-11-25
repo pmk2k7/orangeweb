@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TNSPARK DataFlow - Visual Data Mining & Machine Learning</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <!-- Plotly.js for interactive scientific visualization -->
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+
+  <!-- TOP NAVBAR -->
+  <header class="top-navbar">
+    <div class="brand-section">
+      <div class="brand-logo">⚡</div>
+      <div class="brand-title">TNSPARK <span>DataFlow</span></div>
+    </div>
+
+    <div class="nav-actions">
+      <!-- Workflow Template Presets -->
+      <label for="templateSelect" style="font-size: 12px; color: var(--text-muted); font-weight: 500;">Workflow:</label>
+      <select id="templateSelect" class="nav-select">
+        <option value="">-- Choose Example Workflow --</option>
+        <option value="iris_classification" selected>Iris Classification & 5-Fold CV</option>
+        <option value="titanic_survival">Titanic Survival Prediction & Preprocessing</option>
+        <option value="pca_clustering">Wine PCA & k-Means Clustering</option>
+        <option value="housing_regression">Housing Price Regression & Evaluation</option>
+      </select>
+
+      <button id="btnRunPipeline" class="nav-btn primary">
+        <span>▶</span> Run Workflow
+      </button>
+
+      <button id="btnSaveWorkflow" class="nav-btn">
+        <span>💾</span> Save
+      </button>
+
+      <button id="btnLoadWorkflow" class="nav-btn">
+        <span>📂</span> Load
+      </button>
+      <input type="file" id="workflowFileInput" accept=".json,.ows" style="display: none;">
+
+      <button id="btnClearCanvas" class="nav-btn">
+        <span>🗑️</span> Clear
+      </button>
+
+      <a href="/help" target="_blank" class="nav-btn" style="text-decoration: none; color: #f97316; border-color: #f97316;">
+        <span>📖</span> உதவி (Guide)
+      </a>
+
+      <button id="btnToggleTheme" class="theme-toggle-btn" title="Toggle Light / Dark Mode">
+        <span id="themeIcon">🌙</span> <span id="themeLabel">Dark Mode</span>
+      </button>
+
+      <div class="status-indicator">
+        <div id="statusDot" class="status-dot"></div>
+        <span id="statusText">Ready</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN WORKSPACE -->
+  <div class="workspace-container">
+    
+    <!-- LEFT WIDGET PALETTE -->
+    <aside class="palette-sidebar">
+      <div class="palette-search">
+        <input type="text" id="widgetSearch" placeholder="Search widgets (e.g. Tree, Plot)...">
+      </div>
+
+      <div class="palette-categories" id="paletteCategories">
+        
+        <!-- DATA -->
+        <div class="category-group cat-data">
+          <div class="category-header">
+            <span class="cat-icon"></span>
+            <span>Data</span>
+          </div>
+          <div class="category-items">
+            <div class="widget-item" data-type="file" title="Load dataset (Iris, Titanic, custom CSV)">
+              <div class="widget-icon-box" style="background-color: var(--blue-data);">📁</div>
+              <span class="widget-name">File</span>
+            </div>
+            <div class="widget-item" data-type="data_table" title="View dataset in a spreadsheet table">
+              <div class="widget-icon-box" style="background-color: var(--blue-data);">📋</div>
+              <span class="widget-name">Data Table</span>
+            </div>
+            <div class="widget-item" data-type="select_columns" title="Select features and target variable">
+              <div class="widget-icon-box" style="background-color: var(--blue-data);">🎛️</div>
+              <span class="widget-name">Select Columns</span>
+            </div>
+            <div class="widget-item" data-type="preprocess" title="Impute missing values and standardize features">
+              <div class="widget-icon-box" style="background-color: var(--blue-data);">⚙️</div>
+              <span class="widget-name">Preprocess</span>
+            </div>
+            <div class="widget-item" data-type="data_sampler" title="Train / Test split dataset sampler">
+              <div class="widget-icon-box" style="background-color: var(--blue-data);">🎲</div>
+              <span class="widget-name">Data Sampler</span>
+            </div>
+            <div class="widget-item" data-type="feature_statistics" title="Calculate mean, std, quartiles, missing %">
+              <div class="widget-icon-box" style="background-color: var(--blue-data);">📊</div>
+              <span class="widget-name">Feature Stats</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- VISUALIZE -->
+        <div class="category-group cat-vis">
+          <div class="category-header">
+            <span class="cat-icon"></span>
+            <span>Visualize</span>
+          </div>
+          <div class="category-items">
+            <div class="widget-item" data-type="scatter_plot" title="2D Scatter plot with color & size grouping">
+              <div class="widget-icon-box" style="background-color: var(--green-vis);">📈</div>
+              <span class="widget-name">Scatter Plot</span>
+            </div>
+            <div class="widget-item" data-type="distributions" title="Feature histograms and distributions">
+              <div class="widget-icon-box" style="background-color: var(--green-vis);">📶</div>
+              <span class="widget-name">Distributions</span>
+            </div>
+            <div class="widget-item" data-type="correlation" title="Feature correlation matrix">
+              <div class="widget-icon-box" style="background-color: var(--green-vis);">🧬</div>
+              <span class="widget-name">Correlation</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- MODEL -->
+        <div class="category-group cat-model">
+          <div class="category-header">
+            <span class="cat-icon"></span>
+            <span>Model</span>
+          </div>
+          <div class="category-items">
+            <div class="widget-item" data-type="tree" title="Decision Tree Classifier / Regressor">
+              <div class="widget-icon-box" style="background-color: var(--orange-model);">🌲</div>
+              <span class="widget-name">Tree</span>
+            </div>
+            <div class="widget-item" data-type="logistic_regression" title="Logistic Regression with L1/L2 penalty">
+              <div class="widget-icon-box" style="background-color: var(--orange-model);">⚡</div>
+              <span class="widget-name">Logistic Reg</span>
+            </div>
+            <div class="widget-item" data-type="random_forest" title="Ensemble Random Forest classifier">
+              <div class="widget-icon-box" style="background-color: var(--orange-model);">🌳</div>
+              <span class="widget-name">Random Forest</span>
+            </div>
+            <div class="widget-item" data-type="knn" title="k-Nearest Neighbors classifier">
+              <div class="widget-icon-box" style="background-color: var(--orange-model);">👥</div>
+              <span class="widget-name">k-NN</span>
+            </div>
+            <div class="widget-item" data-type="svm" title="Support Vector Machine">
+              <div class="widget-icon-box" style="background-color: var(--orange-model);">🎯</div>
+              <span class="widget-name">SVM</span>
+            </div>
+            <div class="widget-item" data-type="linear_regression" title="Linear, Ridge, or Lasso regression">
+              <div class="widget-icon-box" style="background-color: var(--orange-model);">📐</div>
+              <span class="widget-name">Linear Reg</span>
+            </div>
+            <div class="widget-item" data-type="naive_bayes" title="Gaussian Naive Bayes classifier">
+              <div class="widget-icon-box" style="background-color: var(--orange-model);">🔮</div>
+              <span class="widget-name">Naive Bayes</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- UNSUPERVISED -->
+        <div class="category-group cat-unsup">
+          <div class="category-header">
+            <span class="cat-icon"></span>
+            <span>Unsupervised</span>
+          </div>
+          <div class="category-items">
+            <div class="widget-item" data-type="pca" title="Principal Component Analysis">
+              <div class="widget-icon-box" style="background-color: var(--pink-unsup);">🌀</div>
+              <span class="widget-name">PCA</span>
+            </div>
+            <div class="widget-item" data-type="kmeans" title="k-Means Clustering algorithm">
+              <div class="widget-icon-box" style="background-color: var(--pink-unsup);">Cluster</div>
+              <span class="widget-name">k-Means</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- EVALUATE -->
+        <div class="category-group cat-eval">
+          <div class="category-header">
+            <span class="cat-icon"></span>
+            <span>Evaluate</span>
+          </div>
+          <div class="category-items">
+            <div class="widget-item" data-type="test_and_score" title="Cross-validation and model comparison table">
+              <div class="widget-icon-box" style="background-color: var(--purple-eval);">🏆</div>
+              <span class="widget-name">Test & Score</span>
+            </div>
+            <div class="widget-item" data-type="confusion_matrix" title="Multi-class confusion matrix breakdown">
+              <div class="widget-icon-box" style="background-color: var(--purple-eval);">🔲</div>
+              <span class="widget-name">Confusion Matrix</span>
+            </div>
+            <div class="widget-item" data-type="predictions" title="Inspect sample-by-sample model predictions">
+              <div class="widget-icon-box" style="background-color: var(--purple-eval);">🔮</div>
+              <span class="widget-name">Predictions</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </aside>
+
+    <!-- FLOW CANVAS -->
+    <main class="canvas-wrapper" id="canvasWrapper">
+      <div class="canvas-viewport" id="canvasViewport">
+        <!-- SVG Connections Layer -->
+        <svg class="canvas-svg" id="canvasSvg">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 0 L 10 5 L 0 10 z" fill="#ff7700" />
+            </marker>
+          </defs>
+          <g id="wiresGroup"></g>
+          <path id="tempWire" class="wire-path" d="" style="display: none; stroke: #ff7700; stroke-dasharray: 4; stroke-width: 3.5px;"></path>
+          <circle id="tempWireTip" r="5" fill="#ff7700" stroke="#ffffff" stroke-width="2" style="display: none; pointer-events: none;"></circle>
+        </svg>
+
+        <!-- Node Elements Container -->
+        <div id="nodesContainer"></div>
+      </div>
+
+      <!-- Zoom & Pan Controls -->
+      <div class="canvas-floating-controls">
+        <button class="float-btn" id="btnZoomIn" title="Zoom In">+</button>
+        <button class="float-btn" id="btnZoomOut" title="Zoom Out">−</button>
+        <button class="float-btn" id="btnResetView" title="Reset View">⊙</button>
+      </div>
+    </main>
+
+  </div>
+
+  <!-- FLOATING WIDGET WINDOW MODAL -->
+  <div id="widgetModal" class="widget-window-overlay" style="display: none;">
+    <div class="widget-window">
+      <div class="window-header">
+        <div class="window-title-group">
+          <span id="modalIcon" class="window-icon">⚙️</span>
+          <span id="modalTitle" class="window-title">Widget Settings & Preview</span>
+        </div>
+        <button id="modalCloseBtn" class="window-close-btn">&times;</button>
+      </div>
+
+      <div class="window-body">
+        <!-- Left: Settings Controls -->
+        <div id="modalControlsPane" class="widget-sidebar-pane"></div>
+        <!-- Right: Real-time Visuals / Tables -->
+        <div id="modalContentPane" class="widget-content-pane"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPLOAD DATASET MODAL -->
+  <div id="uploadModal" class="widget-window-overlay" style="display: none;">
+    <div class="widget-window" style="width: 500px; height: 350px;">
+      <div class="window-header">
+        <span class="window-title">Upload Custom CSV Dataset</span>
+        <button id="uploadCloseBtn" class="window-close-btn">&times;</button>
+      </div>
+      <div class="widget-content-pane" style="align-items: center; justify-content: center; gap: 20px;">
+        <input type="file" id="csvFileInput" accept=".csv" style="display: none;">
+        <button id="btnBrowseFile" class="nav-btn primary" style="padding: 12px 24px; font-size: 15px;">
+          Choose CSV File
+        </button>
+        <p id="uploadStatusText" style="font-size: 13px; color: var(--text-muted); text-align: center;">
+          Upload any CSV file to analyze in TNSPARK DataFlow.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

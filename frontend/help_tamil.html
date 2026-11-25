@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TNSPARK DataFlow - முழுமையான பயன்பாட்டு கையேடு (Tamil Help Guide)</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <style>
+    body {
+      overflow-y: auto !important;
+      height: auto !important;
+      background-color: #121216;
+      color: #e0e0e8;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Latha", "Vijaya", sans-serif;
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+    .guide-container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 30px 20px;
+    }
+    .guide-header {
+      text-align: center;
+      padding: 30px 0;
+      border-bottom: 1px solid #2e2e3c;
+      margin-bottom: 40px;
+    }
+    .guide-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 12px;
+    }
+    .guide-title span {
+      color: #ff7700;
+    }
+    .guide-desc {
+      font-size: 16px;
+      color: #9e9eb0;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .section-card {
+      background: #1e1e26;
+      border: 1px solid #2e2e3e;
+      border-radius: 12px;
+      padding: 28px;
+      margin-bottom: 35px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+    }
+    .section-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ff7700;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid #2e2e3e;
+      padding-bottom: 10px;
+    }
+    .step-badge {
+      background: #ff7700;
+      color: #fff;
+      font-size: 13px;
+      padding: 3px 10px;
+      border-radius: 14px;
+      font-weight: 700;
+    }
+    .guide-img-box {
+      margin: 20px 0;
+      text-align: center;
+      background: #15151c;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #333344;
+    }
+    .guide-img-box img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 6px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+    }
+    .guide-img-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #a0a0b5;
+      font-weight: 500;
+    }
+    .highlight-box {
+      background: rgba(255, 119, 0, 0.1);
+      border-left: 4px solid #ff7700;
+      padding: 14px 18px;
+      border-radius: 0 8px 8px 0;
+      margin: 18px 0;
+      font-size: 14px;
+    }
+    .steps-list {
+      padding-left: 24px;
+      margin: 14px 0;
+    }
+    .steps-list li {
+      margin-bottom: 10px;
+      font-size: 15px;
+    }
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #282834;
+      color: #fff;
+      text-decoration: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid #3e3e50;
+      transition: all 0.2s;
+    }
+    .back-btn:hover {
+      background: #ff7700;
+      border-color: #ff7700;
+    }
+    table.guide-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 18px 0;
+    }
+    table.guide-table th {
+      background: #2c2c3a;
+      color: #fff;
+      padding: 10px 14px;
+      text-align: left;
+      font-size: 14px;
+      border: 1px solid #3e3e50;
+    }
+    table.guide-table td {
+      padding: 10px 14px;
+      font-size: 14px;
+      border: 1px solid #333346;
+      background: #1e1e28;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="guide-container">
+    <div style="margin-bottom: 20px;">
+      <a href="/" class="back-btn">← TNSPARK DataFlow செயலிக்குத் திரும்பு (Back to App)</a>
+    </div>
+
+    <div class="guide-header">
+      <h1 class="guide-title">⚡ TNSPARK <span>DataFlow</span></h1>
+      <h2 style="font-size: 24px; color: #fff; margin-bottom: 10px;">முழுமையான எளிய பயன்பாட்டு கையேடு (Complete Tamil User Guide)</h2>
+      <p class="guide-desc">
+        பைத்தான் கோடிங் (Python Coding) இல்லாமல், விசுவலாக <strong>Drag & Drop</strong> முறையில் டேட்டா அனாலிசிஸ், கிளீனிங், மற்றும் மெஷின் லேர்னிங் AI மாடல்களை உருவாக்கி பயிற்றுவிப்பதற்கான முழுமையான வழிகாட்டி.
+      </p>
+    </div>
+
+    <!-- SECTION 1 -->
+    <div class="section-card">
+      <div class="section-title">
+        <span class="step-badge">அறிமுகம்</span>
+        1. செயலியைத் தொடங்குவது எப்படி? (Getting Started)
+      </div>
+      <p>
+        TNSPARK DataFlow-வை உங்கள் கணினியில் இயக்க பின்வரும் எளிய முறையைப் பின்பற்றவும்:
+      </p>
+      <ul class="steps-list">
+        <li>உங்கள் திட்டக் கோப்புறையில் உள்ள <strong><code>start.bat</code></strong> கோப்பை இரட்டை கிளிக் (Double-click) செய்யவும்.</li>
+        <li>உடனடியாக உங்களது பிரவுசரில் கீழ்க்கண்ட முகவரி தானாகத் திறக்கும்:
+          <br><strong style="color: #4caf50; font-size: 16px;">http://localhost:8050</strong>
+        </li>
+      </ul>
+    </div>
+
+    <!-- SECTION 2 -->
+    <div class="section-card">
+      <div class="section-title">
+        <span class="step-badge">விளக்கம்</span>
+        2. திரை இடைமுகத்தின் முக்கியமான 4 பகுதிகள்
+      </div>
+      <div class="guide-img-box">
+        <img src="/static/images/1_main_interface.png" alt="Orange3 Main Interface">
+        <div class="guide-img-caption">படம் 1: ஆரஞ்சு3 வெப் ஸ்டுடியோவின் முகப்புத் திரை</div>
+      </div>
+      <ol class="steps-list">
+        <li><strong>மேல் பட்டி (Top Navbar):</strong> இதில் 'Run Workflow' பட்டன், சேமிக்கும் ஆப்ஷன்கள் மற்றும் தயாராக உள்ள முன்மாதிரி திட்டங்கள் (Templates) உள்ளன.</li>
+        <li><strong>இடது விட்ஜெட் பலகை (Left Palette):</strong> Data, Visualize, Model, Evaluate பிரிவுகளின் கீழ் அனைத்து கணிப்பொறி கருவிகளும் இருக்கும்.</li>
+        <li><strong>மைய கேன்வாஸ் (Flow Canvas):</strong> நீங்கள் விட்ஜெட்களை வைத்து கம்பிகள் மூலம் இணைக்கும் பணித்தளம்.</li>
+        <li><strong>கீழ் முடிவுப் பட்டி (Bottom Results Bar):</strong> மாடல்கள் இயங்கி முடித்ததும் சிறந்த துல்லியம் (Best Accuracy) இங்கே தோன்றும்.</li>
+      </ol>
+    </div>
+
+    <!-- SECTION 3 -->
+    <div class="section-card">
+      <div class="section-title">
+        <span class="step-badge">படி 1</span>
+        3. டேட்டாவை உள்ளீடு செய்வது எப்படி? (Loading / Creating Data)
+      </div>
+      <p>
+        நீங்கள் பகுப்பாய்வு செய்ய விரும்பும் டேட்டாவை உள்ளிட <strong>File</strong> விட்ஜெட்டைப் பயன்படுத்த வேண்டும்:
+      </p>
+      <div class="guide-img-box">
+        <img src="/static/images/3_file_widget.png" alt="File Widget">
+        <div class="guide-img-caption">படம் 2: File விட்ஜெட் சாளரம் - டேட்டா தேர்வு மற்றும் பதிவேற்றம்</div>
+      </div>
+      <ul class="steps-list">
+        <li>இடது பலகையிலுள்ள <strong>File</strong> விட்ஜெட்டை கேன்வாஸுக்கு இழுத்து வைக்கவும்.</li>
+        <li>அந்த விட்ஜெட்டின் மீது <strong>இரட்டை கிளிக் (Double-Click)</strong> செய்து சாளரத்தைத் திறக்கவும்.</li>
+        <li><strong>உள்ளமைக்கப்பட்ட டேட்டா:</strong> Iris, Titanic, Wine, California Housing போன்றவற்றில் ஒன்றை Dropdown-ல் தேர்ந்தெடுக்கலாம்.</li>
+        <li><strong>சொந்த CSV டேட்டா:</strong> <strong>"📤 Upload Custom CSV"</strong> பட்டனை கிளிக் செய்து உங்கள் சொந்த எக்செல்/சிஎஸ்வி கோப்பை பதிவேற்றலாம்.</li>
+      </ul>
+    </div>
+
+    <!-- SECTION 4 -->
+    <div class="section-card">
+      <div class="section-title">
+        <span class="step-badge">படி 2</span>
+        4. விட்ஜெட்களை கம்பிகள் மூலம் இணைப்பது எப்படி? (Connecting Nodes)
+      </div>
+      <p>
+        விட்ஜெட்களுக்கு இடையே தகவல்கள் மற்றும் டேட்டாவை பரிமாற கம்பிகள் (Wires) மூலம் இணைக்க வேண்டும்:
+      </p>
+      <div class="guide-img-box">
+        <img src="/static/images/2_drag_connect.png" alt="Connecting Nodes">
+        <div class="guide-img-caption">படம் 3: விட்ஜெட் போர்ட்களை இணைக்கும் முறை</div>
+      </div>
+      <ol class="steps-list">
+        <li>முதல் விட்ஜெட்டின் (எ.கா: File) வலதுபுறத்தில் உள்ள வட்ட வடிவ <strong>Port</strong> மீது மவுஸை வைத்து அழுத்திக் கொள்ளவும்.</li>
+        <li>மவுஸை அடுத்த விட்ஜெட்டின் (எ.கா: Test & Score) இடதுபுற Port வரை இழுத்துச் செல்லவும்.</li>
+        <li>மவுஸை விடுவித்தவுடன் அழகிய வளைந்த கம்பி தானாக இணைந்துவிடும்.</li>
+        <li>கம்பியை நீக்க விரும்பினால், கம்பியின் மீது ஒருமுறை கிளிக் செய்து OK கொடுக்கலாம்.</li>
+      </ol>
+    </div>
+
+    <!-- SECTION 5 -->
+    <div class="section-card">
+      <div class="section-title">
+        <span class="step-badge">படி 3</span>
+        5. AI மற்றும் மெஷின் லேர்னிங் மாடல்களை இணைப்பது (Machine Learning Models)
+      </div>
+      <p>
+        கணிப்புகளைச் செய்ய இடது பலகையில் உள்ள <strong>Model</strong> பிரிவில் இருந்து AI அல்காரிதம்களை சேர்க்கலாம்:
+      </p>
+      <div class="guide-img-box">
+        <img src="/static/images/4_model_settings.png" alt="Decision Tree Settings">
+        <div class="guide-img-caption">படம் 4: Decision Tree அமைப்புகள் மற்றும் முக்கிய காரணிகள்</div>
+      </div>
+      <ul class="steps-list">
+        <li><strong>Decision Tree</strong>, <strong>Logistic Regression</strong>, <strong>Random Forest</strong> ஆகிய விட்ஜெட்களை இழுத்து கேன்வாஸில் வைக்கவும்.</li>
+        <li>ஒவ்வொரு மாடலின் வலதுபுற போர்ட்டில் இருந்து கம்பியை இழுத்து <strong>Test & Score</strong> விட்ஜெட்டில் இணைக்கவும்.</li>
+        <li>ஏதேனும் ஒரு மாடலை இரட்டை கிளிக் செய்து மரத்தின் ஆழம் (Depth) அல்லது Regularization போன்ற அளவுருக்களை மாற்றலாம்.</li>
+      </ul>
+    </div>
+
+    <!-- SECTION 6 -->
+    <div class="section-card">
+      <div class="section-title">
+        <span class="step-badge">படி 4</span>
+        6. மாடல்களை பயிற்றுவித்து சோதித்தல் (Training & Evaluation)
+      </div>
+      <p>
+        அனைத்து இணைப்புகளும் முடிந்ததும் மாடல்களை இயக்க:
+      </p>
+      <div class="highlight-box">
+        மேல் பட்டியில் உள்ள <strong>"▶ Run Workflow"</strong> பட்டனை கிளிக் செய்யவும்!
+      </div>
+      <p>
+        உடனடியாக கம்பிகளில் மின்சார ஓட்டம் போல அனிமேஷன் தோன்றி, Scikit-Learn மூலம் 5-Fold Cross Validation முறையில் மாடல்கள் கணக்கிடப்பட்டு முடிவுகள் தோன்றும்!
+      </p>
+      <div class="guide-img-box">
+        <img src="/static/images/5_test_and_score.png" alt="Test and Score Results">
+        <div class="guide-img-caption">படம் 5: Test & Score - மாடல்களின் துல்லிய ஒப்பீட்டு அட்டவணை</div>
+      </div>
+      <table class="guide-table">
+        <thead>
+          <tr>
+            <th>மாடல் (Model)</th>
+            <th>துல்லியம் (Accuracy)</th>
+            <th>F1 Score</th>
+            <th>நிலை</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Logistic Regression</strong></td>
+            <td style="color: #4caf50; font-weight: bold;">96.67%</td>
+            <td>0.9665</td>
+            <td>🏆 முதலிடம் (Winner)</td>
+          </tr>
+          <tr>
+            <td><strong>Decision Tree</strong></td>
+            <td>96.00%</td>
+            <td>0.9598</td>
+            <td>இரண்டாமிடம்</td>
+          </tr>
+          <tr>
+            <td><strong>Random Forest</strong></td>
+            <td>96.00%</td>
+            <td>0.9600</td>
+            <td>இரண்டாமிடம்</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- SECTION 7 -->
+    <div class="section-card">
+      <div class="section-title">
+        <span class="step-badge">படி 5</span>
+        7. கன்ஃப்யூஷன் மேட்ரிக்ஸ் & வரைபடங்கள் (Confusion Matrix & Scatter Plot)
+      </div>
+      <p>
+        தவறான கணிப்புகளை விரிவாகப் பகுப்பாய்வு செய்ய <strong>Confusion Matrix</strong> மற்றும் <strong>Scatter Plot</strong> விட்ஜெட்களை இரட்டை கிளிக் செய்யவும்:
+      </p>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+        <div class="guide-img-box">
+          <img src="/static/images/6_confusion_matrix.png" alt="Confusion Matrix">
+          <div class="guide-img-caption">படம் 6: Confusion Matrix கிரிட்</div>
+        </div>
+        <div class="guide-img-box">
+          <img src="/static/images/7_scatter_plot.png" alt="Scatter Plot">
+          <div class="guide-img-caption">படம் 7: வண்ணமயமான Scatter Plot வரைபடம்</div>
+        </div>
+      </div>
+      <p style="margin-top: 14px;">
+        • <strong>Confusion Matrix:</strong> இதில் பச்சை நிறக் கட்டங்கள் சரியான கணிப்புகளையும், சிவப்பு நிறக் கட்டங்கள் தவறான கணிப்புகளையும் தெளிவாகக் காட்டுகின்றன.
+        <br>
+        • <strong>Scatter Plot:</strong> பூக்களின் நீளம் மற்றும் அகலத்தின் அடிப்படையில் பூக்கள் எவ்வாறு தனித்தனி குழுக்களாகப் பிரிகின்றன என்பதை ஊடாடும் வரைபடமாகக் காட்டுகிறது.
+      </p>
+    </div>
+
+    <!-- SECTION 8: PRACTICAL EXAMPLE -->
+    <div class="section-card" style="border-color: #ff7700;">
+      <div class="section-title">
+        <span class="step-badge" style="background:#4caf50;">நடைமுறை</span>
+        8. 1 நிமிடத்தில் செய்து பார்க்க எளிய எடுத்துக்காட்டு (Quick Demo)
+      </div>
+      <ol class="steps-list" style="font-size: 16px;">
+        <li>பிரவுசரில் <strong><code>http://localhost:8050</code></strong> பக்கத்திற்குச் செல்லவும்.</li>
+        <li>மேலே உள்ள <strong>"▶ Run Workflow"</strong> பட்டனை அழுத்தவும்.</li>
+        <li>திரையின் கீழே தோன்றும் <strong>"📊 View Test & Score"</strong> பட்டனை கிளிக் செய்யவும்.</li>
+        <li>3 மாடல்களின் துல்லியமும் உடனடியாக அட்டவணையில் தோன்றுவதைக் காணலாம்!</li>
+      </ol>
+    </div>
+
+    <div style="text-align: center; margin-top: 30px;">
+      <a href="/" class="back-btn" style="background: #ff7700; padding: 12px 24px; font-size: 16px;">← செயலிக்குச் சென்று பயிற்சி செய்க (Open Studio)</a>
+    </div>
+
+  </div>
+
+</body>
+</html>
